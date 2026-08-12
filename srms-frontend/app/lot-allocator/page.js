@@ -12,6 +12,7 @@ import {
   rejectLotRequest,
   getAllUsers,
   approveUserAccount,
+  rejectUserAccount,
   getDirectorStats,
   getAllComplaints,
   resolveComplaint
@@ -426,18 +427,32 @@ function LotAllocatorContent() {
                     <p className="text-sm font-medium text-slate-800">{u.name}</p>
                     <p className="text-xs text-slate-500">{u.email} · {u.group} — {u.subRole}</p>
                   </div>
-                  <button
-                    onClick={async () => {
-                      try {
-                        const r = await approveUserAccount(u._id)
-                        toast.success(r.data.message)
-                        fetchRequests()
-                      } catch (err) { toast.error(err.response?.data?.message || 'Failed') }
-                    }}
-                    className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-emerald-700 transition"
-                  >
-                    <CheckCircle size={13} /> Approve
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={async () => {
+                        try {
+                          const r = await approveUserAccount(u._id)
+                          toast.success(r.data.message)
+                          fetchRequests()
+                        } catch (err) { toast.error(err.response?.data?.message || 'Failed') }
+                      }}
+                      className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-emerald-700 transition"
+                    >
+                      <CheckCircle size={13} /> Approve
+                    </button>
+                    <button
+                      onClick={async () => {
+                        try {
+                          const r = await rejectUserAccount(u._id)
+                          toast.success(r.data.message)
+                          fetchRequests()
+                        } catch (err) { toast.error(err.response?.data?.message || 'Failed') }
+                      }}
+                      className="flex items-center gap-1.5 bg-rose-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-rose-700 transition"
+                    >
+                      <XCircle size={13} /> Reject
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

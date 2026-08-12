@@ -4,10 +4,10 @@ import { useState, useEffect } from 'react'
 import DashboardLayout from '@/app/dashboard-layout'
 import Modal from '@/components/ui/Modal'
 import { TableSkeleton } from '@/components/ui/Skeleton'
-import { getAllUsers, createUser, updateUser, requestDeleteUser, confirmDeleteUser, cancelDeleteUser, toggleUserLock, resetUserPassword, approveUserAccount } from '@/lib/api'
+import { getAllUsers, createUser, updateUser, requestDeleteUser, confirmDeleteUser, cancelDeleteUser, toggleUserLock, resetUserPassword, approveUserAccount, rejectUserAccount } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import toast from 'react-hot-toast'
-import { Plus, Pencil, Trash2, KeyRound, Copy, CheckCircle, AlertTriangle } from 'lucide-react'
+import { Plus, Pencil, Trash2, KeyRound, Copy, CheckCircle, XCircle, AlertTriangle } from 'lucide-react'
 
 const GROUP = 'LandBoard'
 const SUB_ROLES = ['Registered Land Surveyor', 'Assistant Surveyor']
@@ -114,6 +114,11 @@ export default function LandBoardSurveyorsPage() {
     catch (err) { toast.error(err.response?.data?.message || 'Failed') }
   }
 
+  const handleReject = async (id) => {
+    try { const r = await rejectUserAccount(id); toast.success(r.data.message); loadUsers() }
+    catch (err) { toast.error(err.response?.data?.message || 'Failed') }
+  }
+
   return (
     <DashboardLayout title="Land Board Surveyors">
       <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
@@ -155,10 +160,16 @@ export default function LandBoardSurveyorsPage() {
                       <div className="flex items-center gap-2">
                         <span className="text-amber-600 text-xs font-medium">Pending</span>
                         {(currentUser?.group === 'DSM' && currentUser?.subRole === 'Director') && (
-                          <button onClick={() => handleApprove(u._id)}
-                            className="flex items-center gap-1 bg-emerald-600 text-white px-2 py-0.5 rounded text-xs hover:bg-emerald-700 transition">
-                            <CheckCircle size={11} /> Approve
-                          </button>
+                          <>
+                            <button onClick={() => handleApprove(u._id)}
+                              className="flex items-center gap-1 bg-emerald-600 text-white px-2 py-0.5 rounded text-xs hover:bg-emerald-700 transition">
+                              <CheckCircle size={11} /> Approve
+                            </button>
+                            <button onClick={() => handleReject(u._id)}
+                              className="flex items-center gap-1 bg-rose-600 text-white px-2 py-0.5 rounded text-xs hover:bg-rose-700 transition">
+                              <XCircle size={11} /> Reject
+                            </button>
+                          </>
                         )}
                       </div>
                     )}

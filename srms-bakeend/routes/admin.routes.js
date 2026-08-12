@@ -7,6 +7,7 @@ const {
   getAuditLogs,
   createUser,
   approveUser,
+  rejectUser,
   updateUser,
   deleteUser,
   resetUserPassword,
@@ -45,7 +46,8 @@ router.patch('/reset-requests/:id/resolve', isAdminOrDirector, resolveResetReque
 
 router.get('/director-stats',          isAdminOrDirector, getDirectorStats)
 
-// Admin or Director can approve user accounts
+// Admin or Director can approve/reject user accounts
 router.patch('/users/:id/approve', isAdminOrDirector, approveUser)
+router.delete('/users/:id/reject', isAdminOrDirector, rejectUser)
 
 module.exports = router

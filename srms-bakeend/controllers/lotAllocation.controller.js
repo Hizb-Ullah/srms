@@ -16,6 +16,9 @@ const { getFileUrl } = require('../utils/fileUrl')
 // Client confirmed: multiple-plot requests max out at 5
 const MULTIPLE_PLOT_MAX = parseInt(process.env.MULTIPLE_PLOT_MAX || '5', 10)
 
+// Default minimum number of plots under a General Plan request
+const GENERAL_PLAN_MIN_PLOTS = parseInt(process.env.GENERAL_PLAN_MIN_PLOTS || '5', 10)
+
 // Request types that divide an existing registered parent plot into multiple
 // new registrable parts — subdivision (land), sectional title (units within
 // a building), general plan (a subdivided block's overall diagram) — all
@@ -65,11 +68,12 @@ const createLotRequest = async (req, res) => {
       // subdivision / general plan — divide an existing registered plot into
       // multiple new registrable parts.
       plotCount = parseInt(req.body.plotCount, 10)
-      if (!plotCount || plotCount < 1) {
+      const minPlots = requestType === 'general_plan' ? GENERAL_PLAN_MIN_PLOTS : 1
+      if (!plotCount || plotCount < minPlots) {
         return res.status(400).json({
           success: false,
           message: requestType === 'general_plan'
-            ? 'Number of plots on the general plan is required'
+            ? `General plan requests must have at least ${GENERAL_PLAN_MIN_PLOTS} plots`
             : 'Subdivision plot count is required'
         })
       }

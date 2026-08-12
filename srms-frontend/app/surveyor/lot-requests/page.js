@@ -290,7 +290,7 @@ export default function LotRequestsPage() {
               <label className="block text-sm font-medium text-slate-600 mb-1">Request Type</label>
               <select
                 value={form.requestType}
-                onChange={(e) => setForm({ ...form, requestType: e.target.value })}
+                onChange={(e) => setForm({ ...form, requestType: e.target.value, plotCount: e.target.value === 'general_plan' ? 5 : form.plotCount })}
                 className={inp}
               >
                 {REQUEST_TYPES.map((t) => (
@@ -316,12 +316,12 @@ export default function LotRequestsPage() {
               <div>
                 <label className="block text-sm font-medium text-slate-600 mb-1">
                   {form.requestType === 'general_plan'
-                    ? 'Number of Plots on General Plan'
+                    ? 'Number of Plots on General Plan (min 5)'
                     : `Number of Plots ${form.requestType === 'multiple_plot' ? '(2–5)' : '(sub-division count)'}`}
                 </label>
                 <input
                   type="number"
-                  min={form.requestType === 'multiple_plot' ? 2 : 1}
+                  min={form.requestType === 'multiple_plot' ? 2 : form.requestType === 'general_plan' ? 5 : 1}
                   max={form.requestType === 'multiple_plot' ? 5 : undefined}
                   required
                   value={form.plotCount}

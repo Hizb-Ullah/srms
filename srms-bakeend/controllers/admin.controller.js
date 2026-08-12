@@ -180,6 +180,31 @@ const approveUser = async (req, res) => {
   }
 }
 
+// Director rejects a pending user account (removes it). Same authorization
+// rule as approveUser — Admin may only reject the Director account itself.
+const rejectUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id)
+    if (!user) return res.status(404).json({ success: false, message: 'User not found' })
+    if (user.isApproved) return res.status(400).json({ success: false, message: 'User is already approved' })
+
+    const isAdmin = req.user.role === 'admin'
+    const isDirector = req.user.group === 'DSM' && req.user.subRole === 'Director'
+    if (isAdmin && !isDirector && user.subRole !== 'Director') {
+      return res.status(403).json({
+        success: false,
+        message: 'Admin can only reject the Director account. All other accounts must be rejected by the Director.'
+      })
+    }
+
+    await user.deleteOne()
+
+    res.status(200).json({ success: true, message: `Account rejected for ${user.name}` })
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message })
+  }
+}
+
 // Update a user's details (admin only)
 const updateUser = async (req, res) => {
   try {
@@ -402,6 +427,7 @@ module.exports = {
   getAuditLogs,
   createUser,
   approveUser,
+  rejectUser,
   updateUser,
   deleteUser,
   resetUserPassword,
