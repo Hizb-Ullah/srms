@@ -67,6 +67,7 @@ export const getDirectorStats  = ()           => API.get('/admin/director-stats'
 // Lot Allocation
 export const createLotRequest      = (data)       => API.post('/lot-requests', data)
 export const getMyLotRequests      = ()           => API.get('/lot-requests/my')
+export const trackMyLotRequest     = (q)          => API.get('/lot-requests/track', { params: { q } })
 export const getAllLotRequests      = ()           => API.get('/lot-requests')
 export const reviewLotRequest      = (id, data)   => API.patch(`/lot-requests/${id}/review`, data)
 export const uploadPop             = (id, data)   => API.post(`/lot-requests/${id}/pop`, data, { headers: { 'Content-Type': 'multipart/form-data' } })

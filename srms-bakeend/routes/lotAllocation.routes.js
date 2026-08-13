@@ -8,6 +8,7 @@ const {
   approveRequest,
   rejectRequest,
   getMyRequests,
+  trackMyRequest,
   getAllRequests,
   getLastPlotNumber
 } = require('../controllers/lotAllocation.controller')
@@ -19,6 +20,7 @@ router.use(protect)
 // Surveyor (Private / Land Board) routes
 router.post('/', authorizeCapability('submit_lot_request'), createLotRequest)
 router.get('/my', authorizeCapability('submit_lot_request'), getMyRequests)
+router.get('/track', authorizeCapability('submit_lot_request'), trackMyRequest)
 router.post('/:id/pop', authorizeCapability('upload_pop'), upload.single('pop'), uploadPop)
 
 // DSM routes (Lot Allocator / Files Controller / Director)

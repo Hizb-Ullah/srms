@@ -495,6 +495,32 @@ const getMyRequests = async (req, res) => {
   }
 }
 
+// Surveyor — track one of their own requests by SR#, DSM#, or Lot/Plot Number
+const trackMyRequest = async (req, res) => {
+  try {
+    const q = (req.query.q || '').trim()
+    if (!q) {
+      return res.status(400).json({ success: false, message: 'Search query is required (SR#, DSM#, or Lot Number)' })
+    }
+
+    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const rx = new RegExp(escaped, 'i')
+
+    const requests = await LotAllocationRequest.find({
+      requestedBy: req.user.id,
+      $or: [
+        { 'plots.surveyRecordNumber': rx },
+        { 'plots.dsmNumber': rx },
+        { 'plots.plotNumber': rx }
+      ]
+    }).sort({ createdAt: -1 })
+
+    res.status(200).json({ success: true, count: requests.length, data: requests })
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message })
+  }
+}
+
 // DSM staff — view all requests
 const getAllRequests = async (req, res) => {
   try {
@@ -535,6 +561,7 @@ module.exports = {
   approveRequest,
   rejectRequest,
   getMyRequests,
+  trackMyRequest,
   getAllRequests,
   getLastPlotNumber
 }
