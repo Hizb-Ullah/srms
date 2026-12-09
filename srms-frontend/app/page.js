@@ -97,7 +97,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950/70 py-16 border-y border-white/10 backdrop-blur-md">
+      <section className="py-16">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-2xl font-bold text-white text-center mb-10">
             Built for Every Role
