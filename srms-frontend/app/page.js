@@ -10,8 +10,7 @@ export default function LandingPage() {
     <div
       className="min-h-screen bg-cover bg-center bg-fixed"
       style={{
-        backgroundImage:
-          "linear-gradient(rgba(248, 250, 252, 0.48), rgba(239, 246, 255, 0.56)), url('/Background.jpeg')",
+        backgroundImage: "url('/Background.jpeg')",
       }}
     >
 
