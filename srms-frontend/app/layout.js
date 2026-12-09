@@ -12,8 +12,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={geist.className}>
+    <html lang="en" suppressHydrationWarning style={{ margin: 0, padding: 0, width: '100%', minHeight: '100%' }}>
+      <body
+        className={geist.className}
+        style={{ margin: 0, padding: 0, width: '100%', minHeight: '100%', overflowX: 'hidden' }}
+      >
         <AuthProvider>
           {children}
           <Toaster position="top-right" />
