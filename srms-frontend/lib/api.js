@@ -2,7 +2,12 @@ import axios from 'axios'
 import Cookies from 'js-cookie'
 
 const API = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  // Production requests stay on the same public domain. This prevents a
+  // stale external NEXT_PUBLIC_API_URL from sending login traffic elsewhere
+  // and lets the web server proxy /api to the local backend.
+  baseURL: process.env.NODE_ENV === 'production'
+    ? '/api'
+    : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'),
   headers: {
     'Content-Type': 'application/json'
   }
